@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36973701/README.md)
 <p align="center">
   <img src="assets/readme-banner-4x1.gif" width="100%" alt="The word roasted on orange, with the letter o on fire">
 </p>
@@ -11,6 +10,8 @@
   <img src="assets/badge-skill.svg" height="28" alt="Agent skill">
   <a href="LICENSE"><img src="assets/badge-license.svg" height="28" alt="MIT license"></a>
 </p>
+
+**Work in progress.** The review does not run yet.
 
 ## Quick start
 
@@ -50,12 +51,15 @@ Six areas, 100 points.
 
 | Area | What we look at | Points |
 | --- | --- | --- |
-| TODO: area 1 | TODO | TODO |
-| TODO: area 2 | TODO | TODO |
-| TODO: area 3 | TODO | TODO |
-| TODO: area 4 | TODO | TODO |
-| TODO: area 5 | TODO | TODO |
-| TODO: area 6 | TODO | TODO |
+| Design | Clear focus, spacing, readable text, one style | 20 |
+| Writing | What it is, who it is for, a clear next step | 20 |
+| Mobile layout | Sideways scrolling, tap targets, tiny text | 20 |
+| Speed | Lighthouse mobile score, middle of 3 runs | 15 |
+| Accessibility | Rules that fail in axe | 15 |
+| Basic SEO | Title, description, H1, can search engines list it | 10 |
+
+Claude judges design and writing. Scripts measure the other 60 points.
+These weights are our own choice, not an industry standard.
 
 ## Roast or Polite
 
@@ -82,7 +86,7 @@ Same finding. Same fix. Different bedside manner.
 ## How the score works
 
 Six areas add up to a score out of 100. Higher is better.
-The burn level flips it: `(100 - score) / 10`, rounded to the nearest whole number.
+The burn level flips it: `(100 - score) / 10`, rounded to the nearest whole number. Halves round up.
 So a score of 38 is a burn level of 6.
 The full rules are in the [rubric](docs/rubric.md).
 

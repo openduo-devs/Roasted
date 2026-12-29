@@ -105,11 +105,18 @@ Show the top 5 in the report. Keep the rest in `score.json`, and say how many mo
 
 ## What the score means
 
-| Score | Label |
-|---|---|
-| 90 to 100 | Barely roastable |
-| 75 to 89 | Lightly toasted |
-| 50 to 74 | Well done, not in a good way |
-| 0 to 49 | Burnt |
+The burn level turns the score around, from 0 to 10. Higher is worse.
 
-Polite mode uses: Excellent, Good, Needs work, Needs major work.
+```
+burn level = (100 - score) / 10, rounded to the nearest whole number
+```
+
+Halves round up, so a score of 65 is 3.5 and becomes 4. `score.ts` works it out. Claude never does.
+
+| Burn level | Score | Roast mode | Polite mode |
+|---|---|---|---|
+| 0 to 3 | 66 to 100 | mild | Good |
+| 4 to 7 | 26 to 65 | medium | Needs work |
+| 8 to 10 | 0 to 25 | burnt | Needs major work |
+
+If there is no score, there is no burn level and no label.

@@ -6,10 +6,9 @@
   "effortOrder": ["small", "medium", "large"],
   "fixesShown": 5,
   "labels": [
-    { "min": 90, "roast": "Barely roastable", "polite": "Excellent" },
-    { "min": 75, "roast": "Lightly toasted", "polite": "Good" },
-    { "min": 50, "roast": "Well done, not in a good way", "polite": "Needs work" },
-    { "min": 0, "roast": "Burnt", "polite": "Needs major work" }
+    { "min": 66, "roast": "mild", "polite": "Good" },
+    { "min": 26, "roast": "medium", "polite": "Needs work" },
+    { "min": 0, "roast": "burnt", "polite": "Needs major work" }
   ],
   "areas": [
     {
