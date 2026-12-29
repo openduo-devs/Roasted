@@ -1,0 +1,116 @@
+{
+  "version": "1.0.0",
+  "total": 100,
+  "minimumCheckedPoints": 60,
+  "judgedAnswers": { "yes": 1, "partly": 0.5, "no": 0 },
+  "effortOrder": ["small", "medium", "large"],
+  "fixesShown": 5,
+  "labels": [
+    { "min": 90, "roast": "Barely roastable", "polite": "Excellent" },
+    { "min": 75, "roast": "Lightly toasted", "polite": "Good" },
+    { "min": 50, "roast": "Well done, not in a good way", "polite": "Needs work" },
+    { "min": 0, "roast": "Burnt", "polite": "Needs major work" }
+  ],
+  "areas": [
+    {
+      "id": "design",
+      "name": "Design",
+      "points": 20,
+      "decidedBy": "claude",
+      "critic": "The Designer",
+      "items": [
+        { "id": "D1", "points": 4, "question": "Is there one clear thing to look at first on the first screen?" },
+        { "id": "D2", "points": 4, "question": "Are spacing and alignment consistent?" },
+        { "id": "D3", "points": 4, "question": "Is text easy to read over its background and at its size?" },
+        { "id": "D4", "points": 4, "question": "Do colours, fonts and buttons follow one style?" },
+        { "id": "D5", "points": 4, "question": "Does it look made for this business, with no stock filler or broken parts?" }
+      ]
+    },
+    {
+      "id": "writing",
+      "name": "Writing",
+      "points": 20,
+      "decidedBy": "claude",
+      "critic": "The Visitor",
+      "items": [
+        { "id": "W1", "points": 5, "question": "Does the first screen say what this is and who it is for?" },
+        { "id": "W2", "points": 5, "question": "Is there one clear next step?" },
+        { "id": "W3", "points": 4, "question": "Are claims specific and backed up?" },
+        { "id": "W4", "points": 3, "question": "Is it easy to skim?" },
+        { "id": "W5", "points": 3, "question": "Is it free of typos, placeholder text and old dates?" }
+      ]
+    },
+    {
+      "id": "mobile",
+      "name": "Mobile layout",
+      "points": 20,
+      "decidedBy": "script",
+      "critic": "The Mechanic",
+      "items": [
+        { "id": "M1", "points": 4, "check": "Viewport tag has width=device-width" },
+        { "id": "M2", "points": 6, "check": "No sideways scrolling at 375px wide" },
+        {
+          "id": "M3",
+          "points": 6,
+          "check": "Elements failing the axe target-size rule",
+          "bands": [
+            { "max": 0, "points": 6 },
+            { "max": 3, "points": 3 },
+            { "max": null, "points": 0 }
+          ]
+        },
+        {
+          "id": "M4",
+          "points": 4,
+          "check": "Percent of visible characters under 12px",
+          "bands": [
+            { "max": 0, "points": 4 },
+            { "max": 10, "points": 2 },
+            { "max": null, "points": 0 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "name": "Speed",
+      "points": 15,
+      "decidedBy": "script",
+      "critic": "The Mechanic",
+      "items": [
+        { "id": "P1", "points": 15, "check": "Middle Lighthouse mobile performance score of 3 runs, times 0.15" }
+      ]
+    },
+    {
+      "id": "accessibility",
+      "name": "Accessibility",
+      "points": 15,
+      "decidedBy": "script",
+      "critic": "The Mechanic",
+      "items": [
+        {
+          "id": "A1",
+          "points": 15,
+          "check": "Start at 15, take off points once per failed axe rule, never below 0",
+          "excludeRules": ["target-size"],
+          "deductions": { "critical": 5, "serious": 3, "moderate": 1, "minor": 1 }
+        }
+      ]
+    },
+    {
+      "id": "seo",
+      "name": "Basic SEO",
+      "points": 10,
+      "decidedBy": "script",
+      "critic": "The Mechanic",
+      "items": [
+        { "id": "S1", "points": 3, "check": "Search engines may index the page" },
+        { "id": "S2", "points": 2, "check": "Title is 10 to 60 characters", "otherLengthPoints": 1 },
+        { "id": "S3", "points": 2, "check": "Has a meta description" },
+        { "id": "S4", "points": 1, "check": "Has an H1" },
+        { "id": "S5", "points": 1, "check": "Has a canonical link" },
+        { "id": "S6", "points": 1, "check": "Has a share image" }
+      ]
+    }
+  ]
+}
