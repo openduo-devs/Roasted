@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36973701/README.md)
 <p align="center">
   <img src="assets/readme-banner-4x1.gif" width="100%" alt="The word roasted on orange, with the letter o on fire">
 </p>
