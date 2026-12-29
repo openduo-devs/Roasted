@@ -49,12 +49,15 @@ Six areas, 100 points.
 
 | Area | What we look at | Points |
 | --- | --- | --- |
-| TODO: area 1 | TODO | TODO |
-| TODO: area 2 | TODO | TODO |
-| TODO: area 3 | TODO | TODO |
-| TODO: area 4 | TODO | TODO |
-| TODO: area 5 | TODO | TODO |
-| TODO: area 6 | TODO | TODO |
+| Design | Clear focus, spacing, readable text, one style | 20 |
+| Writing | What it is, who it is for, a clear next step | 20 |
+| Mobile layout | Sideways scrolling, tap targets, tiny text | 20 |
+| Speed | Lighthouse mobile score, middle of 3 runs | 15 |
+| Accessibility | Rules that fail in axe | 15 |
+| Basic SEO | Title, description, H1, can search engines list it | 10 |
+
+Claude judges design and writing. Scripts measure the other 60 points.
+These weights are our own choice, not an industry standard.
 
 ## Roast or Polite
 
