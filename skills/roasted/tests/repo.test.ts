@@ -1,0 +1,38 @@
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import type { Rubric } from "../scripts/types.ts";
+
+const repo = fileURLToPath(new URL("../../../", import.meta.url));
+const rubric: Rubric = JSON.parse(readFileSync(new URL("../rubric.json", import.meta.url), "utf8"));
+const items = rubric.areas.flatMap((area) => area.items);
+
+test("rubric.json adds up to 100, and each area adds up to its points", () => {
+  const sum = (list: { points: number }[]) => list.reduce((total, { points }) => total + points, 0);
+  assert.equal(rubric.total, 100);
+  assert.equal(sum(rubric.areas), rubric.total);
+  for (const area of rubric.areas) assert.equal(sum(area.items), area.points, area.id);
+  assert.equal(new Set(items.map(({ id }) => id)).size, items.length, "ids are unique");
+});
+
+test("every measured item has a problem, a fix and an effort", () => {
+  for (const item of items.filter(({ check }) => check)) {
+    assert.ok(item.problem && item.fix, item.id);
+    assert.ok(rubric.effortOrder.includes(item.effort!), item.id);
+    for (const [rule, { fix, effort }] of Object.entries(item.ruleFixes ?? {})) {
+      assert.ok(fix && rubric.effortOrder.includes(effort), rule);
+    }
+  }
+});
+
+test("no em dashes in any text file", () => {
+  // "roasted/" at the top holds review output. "skills/roasted/" is our code.
+  const skip = /(^|\/)(node_modules|\.git|\.claude)\/|^roasted\//;
+  const files = (readdirSync(repo, { recursive: true }) as string[]).filter(
+    (file) => /\.(md|ts|json|css|yml|svg)$/.test(file) && !skip.test(file),
+  );
+  assert.ok(files.includes("skills/roasted/scripts/score.ts"), "the search must reach our code");
+  const bad = files.filter((file) => readFileSync(`${repo}/${file}`, "utf8").includes("\u2014"));
+  assert.deepEqual(bad, []);
+});

@@ -47,12 +47,29 @@
       "decidedBy": "script",
       "critic": "The Mechanic",
       "items": [
-        { "id": "M1", "points": 4, "check": "Viewport tag has width=device-width" },
-        { "id": "M2", "points": 6, "check": "No sideways scrolling at 375px wide" },
+        {
+          "id": "M1",
+          "points": 4,
+          "check": "Viewport tag has width=device-width",
+          "problem": "The page does not tell phones to use their real screen width.",
+          "fix": "Add this tag inside <head>: <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+          "effort": "small"
+        },
+        {
+          "id": "M2",
+          "points": 6,
+          "check": "No sideways scrolling at 375px wide",
+          "problem": "The page scrolls sideways on phones.",
+          "fix": "Find the element that is wider than the screen and give it a maximum width of 100%. Check large images, tables and fixed widths first.",
+          "effort": "medium"
+        },
         {
           "id": "M3",
           "points": 6,
           "check": "Elements failing the axe target-size rule",
+          "problem": "Some links or buttons are too small or too close together to tap easily.",
+          "fix": "Make each one at least 24 by 24 pixels, or add enough space around it.",
+          "effort": "small",
           "bands": [
             { "max": 0, "points": 6 },
             { "max": 3, "points": 3 },
@@ -63,6 +80,9 @@
           "id": "M4",
           "points": 4,
           "check": "Percent of visible characters under 12px",
+          "problem": "Some text is very small on phones.",
+          "fix": "Set the smallest text to at least 12 pixels on phones. 16 pixels is a good size for body text.",
+          "effort": "small",
           "bands": [
             { "max": 0, "points": 4 },
             { "max": 10, "points": 2 },
@@ -78,7 +98,31 @@
       "decidedBy": "script",
       "critic": "The Mechanic",
       "items": [
-        { "id": "P1", "points": 15, "check": "Middle Lighthouse mobile performance score of 3 runs, times 0.15" }
+        {
+          "id": "P1",
+          "points": 15,
+          "check": "Middle Lighthouse mobile performance score of 3 runs, times 0.15",
+          "problem": "The page could load faster on phones.",
+          "fix": "Run Lighthouse in Chrome and start with the first suggestion it shows.",
+          "effort": "medium",
+          "metrics": [
+            {
+              "fact": "largestContentfulPaintMs",
+              "good": 2500,
+              "fix": "Make the biggest thing on the first screen load sooner. If it is an image, compress it, resize it and do not lazy-load it."
+            },
+            {
+              "fact": "totalBlockingTimeMs",
+              "good": 200,
+              "fix": "Send less JavaScript at the start. Remove scripts you do not need and delay the rest."
+            },
+            {
+              "fact": "cumulativeLayoutShift",
+              "good": 0.1,
+              "fix": "Stop the page from jumping while it loads. Give images, ads and embeds a width and height."
+            }
+          ]
+        }
       ]
     },
     {
@@ -93,7 +137,23 @@
           "points": 15,
           "check": "Start at 15, take off points once per failed axe rule, never below 0",
           "excludeRules": ["target-size"],
-          "deductions": { "critical": 5, "serious": 3, "moderate": 1, "minor": 1 }
+          "deductions": { "critical": 5, "serious": 3, "moderate": 1, "minor": 1 },
+          "problem": "An accessibility rule fails.",
+          "fix": "Open the listed elements in the axe browser extension, follow its advice for this rule, then test again.",
+          "effort": "medium",
+          "ruleFixes": {
+            "aria-hidden-focus": { "effort": "medium", "fix": "Do not hide something from screen readers while a keyboard can still reach it. Remove aria-hidden, or take it out of the tab order." },
+            "button-name": { "effort": "small", "fix": "Give each button a name. Add text inside it, or an aria-label if it only has an icon." },
+            "color-contrast": { "effort": "small", "fix": "Make the text darker or the background lighter (or the opposite) until the contrast is at least 4.5 to 1, or 3 to 1 for large text." },
+            "document-title": { "effort": "small", "fix": "Add a title to the page that says what it is." },
+            "frame-title": { "effort": "small", "fix": "Add a title attribute to each iframe that says what is inside it." },
+            "html-has-lang": { "effort": "small", "fix": "Add the language to the html tag, such as lang=\"en\"." },
+            "image-alt": { "effort": "small", "fix": "Add alt text that says what each image shows. Use an empty alt for images that are only decoration." },
+            "label": { "effort": "small", "fix": "Give each form field a visible label that is connected to it." },
+            "link-in-text-block": { "effort": "small", "fix": "Make links inside text stand out by more than colour. Underline them." },
+            "link-name": { "effort": "small", "fix": "Give each link a name. Add text inside it, or an aria-label if it only has an icon." },
+            "meta-viewport": { "effort": "small", "fix": "Let people zoom in. Remove user-scalable=no and maximum-scale from the viewport tag." }
+          }
         }
       ]
     },
@@ -104,12 +164,55 @@
       "decidedBy": "script",
       "critic": "The Mechanic",
       "items": [
-        { "id": "S1", "points": 3, "check": "Search engines may index the page" },
-        { "id": "S2", "points": 2, "check": "Title is 10 to 60 characters", "otherLengthPoints": 1 },
-        { "id": "S3", "points": 2, "check": "Has a meta description" },
-        { "id": "S4", "points": 1, "check": "Has an H1" },
-        { "id": "S5", "points": 1, "check": "Has a canonical link" },
-        { "id": "S6", "points": 1, "check": "Has a share image" }
+        {
+          "id": "S1",
+          "points": 3,
+          "check": "Search engines may index the page",
+          "problem": "Search engines are told not to show this page.",
+          "fix": "If this page should be found, remove the rule that blocks it. If it is hidden on purpose, leave it.",
+          "effort": "small"
+        },
+        {
+          "id": "S2",
+          "points": 2,
+          "check": "Title is 10 to 60 characters",
+          "otherLengthPoints": 1,
+          "problem": "The page title is missing, too short or too long.",
+          "fix": "Write a title of 10 to 60 characters that says what the page is and whose it is.",
+          "effort": "small"
+        },
+        {
+          "id": "S3",
+          "points": 2,
+          "check": "Has a meta description",
+          "problem": "The page has no meta description.",
+          "fix": "Add a meta description: one or two sentences that say what a visitor gets here.",
+          "effort": "small"
+        },
+        {
+          "id": "S4",
+          "points": 1,
+          "check": "Has an H1",
+          "problem": "The page has no main heading (H1).",
+          "fix": "Mark the main heading of the page as an H1.",
+          "effort": "small"
+        },
+        {
+          "id": "S5",
+          "points": 1,
+          "check": "Has a canonical link",
+          "problem": "The page has no canonical link.",
+          "fix": "Add a canonical link in <head> that points to the main address of this page.",
+          "effort": "small"
+        },
+        {
+          "id": "S6",
+          "points": 1,
+          "check": "Has a share image",
+          "problem": "The page has no image for link previews.",
+          "fix": "Add an og:image tag with a picture of 1200 by 630 pixels, so shared links show a preview.",
+          "effort": "small"
+        }
       ]
     }
   ]
