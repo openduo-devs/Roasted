@@ -1,0 +1,5 @@
+node_modules/
+
+# Review output. The leading slash matters: without it, git would also
+# ignore skills/roasted/, which is our code.
+/roasted/
