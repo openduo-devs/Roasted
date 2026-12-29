@@ -123,7 +123,7 @@ function measure(item: RubricItem, area: RubricArea, facts: Facts): Result {
     case "M3": {
       const fails = mobile.tapTargetFailures;
       if (fails === null) return whyNot(mobile.notChecked);
-      const shown = fails.slice(0, 5).map(({ text, selector }) => (text ? `"${text}" (${selector})` : selector));
+      const shown = fails.slice(0, 5).map(({ text, selector }) => (text ? `"${text}"` : selector));
       const count = fails.length === 1 ? "1 element fails" : `${fails.length} elements fail`;
       return result(band(item, fails.length), `${count} the axe target-size rule, such as ${shown.join(", ")}.`);
     }
