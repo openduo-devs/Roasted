@@ -35,7 +35,7 @@ Not allowed: "Did the owner's nephew make this?" It jokes about a person and hel
 
 Safe to send to a client without editing.
 
-- No jokes, sarcasm or roast labels.
+- No jokes, sarcasm, roast labels or burn level. Use the Polite labels in `rubric.json`.
 - Start with what works.
 - Describe the problem and what it does to visitors, not whose fault it is.
 - Do not promise more sales or a higher Google rank.
@@ -53,6 +53,7 @@ If the exact cause is unknown, say what to check first. Do not guess the cause.
 
 ```
 # <site>: <score>/100, <label>
+Burn level: <0 to 10>/10   (Roast mode only)
 
 <the roast, or a short polite summary>
 
