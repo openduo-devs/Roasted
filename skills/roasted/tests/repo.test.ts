@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import type { Rubric } from "../scripts/types.ts";
@@ -24,6 +24,15 @@ test("every measured item has a problem, a fix and an effort", () => {
       assert.ok(fix && rubric.effortOrder.includes(effort), rule);
     }
   }
+});
+
+test("SKILL.md has a name and description, stays short, and every file it mentions exists", () => {
+  const skill = readFileSync(new URL("../SKILL.md", import.meta.url), "utf8");
+  assert.match(skill, /^---\nname: roasted\ndescription: \S.{50,1500}\n/);
+  assert.ok(skill.split("\n").length < 200);
+  const mentioned = [...skill.matchAll(/\$\{CLAUDE_SKILL_DIR\}\/([\w./-]*\w)/g)].map((match) => match[1]!);
+  assert.ok(mentioned.includes("scripts/collect.ts") && mentioned.includes("voice.md"));
+  for (const file of mentioned) assert.ok(existsSync(new URL(`../${file}`, import.meta.url)), file);
 });
 
 test("no em dashes in any text file", () => {

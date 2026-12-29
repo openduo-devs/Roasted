@@ -43,7 +43,7 @@ Show us the facts.json files and tell us where the screenshots are. Do not fill 
 ## 4. The skill
 
 ```
-Build pull request 4 from docs/brief.md: SKILL.md, using docs/voice.md for both modes. Move voice.md into the skill folder and update every link to it.
+Build pull request 4 from docs/brief.md: SKILL.md, using skills/roasted/voice.md for both modes.
 Keep SKILL.md under 200 lines. It should tell Claude the steps and point to rubric.json and voice.md, not repeat them.
 Check the current frontmatter rules at https://code.claude.com/docs/en/skills
 Tell us how to install it locally and try it. Then stop.
