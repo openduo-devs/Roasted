@@ -10,6 +10,7 @@
 `score.test.ts`
 - A perfect page scores 100 and an awful page scores 0
 - Each band edge gives the right points (0, 3 and 4 tap targets; 0%, 10% and 10.1% small text)
+- Burn level and label at each edge: 66 is 3 and mild, 65 is 4 and medium, 26 is 7 and medium, 25 is 8 and burnt
 - Speed not checked: scored out of 85, and the result says so
 - Fewer than 60 points checked: no score
 - A judged `partly` or `no` with no evidence or no fix is an error

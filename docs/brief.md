@@ -5,11 +5,13 @@
 The founder skill puts a business idea in front of a board and tells you if the plan is good. Roasted does the same job for a website: three critics look at the page, a script works out the score, and you get told what to fix first.
 
 ```
-/roasted https://example.com
-/roasted https://example.com --polite
+/roast example.com
+/roast example.com --polite
 ```
 
 Plain sentences must work too, such as "Roast example.com" or "Review example.com politely". If there is no link, ask for one.
+
+The command is `/roast`, but the project and its folder are called `roasted`. In pull request 4, check the current skills docs for what sets the command name, and rename the folder if it has to match.
 
 ## What we borrow from the founder skill
 
@@ -50,7 +52,7 @@ The Mechanic never gives an opinion. It only explains what the scripts measured.
    - `desktop-scroll-1.png` and so on: what a visitor sees while scrolling, up to 6 for each size
    - `text.md`: the visible text
 2. **Judge.** Claude looks at the screenshots and text, answers the 10 judged questions in the rubric, and saves `judgment.json`. Each answer is `yes`, `partly` or `no`, with evidence. Each `partly` or `no` also needs a fix.
-3. **Score.** `score.ts` checks both files, computes the score and the fix order, and saves `score.json`. It stops with a clear error if evidence or a fix is missing.
+3. **Score.** `score.ts` checks both files, computes the score, the burn level and the fix order, and saves `score.json`. It stops with a clear error if evidence or a fix is missing.
 4. **Write.** Claude writes `report.md` from `score.json`, in Roast or Polite mode.
 
 The score is saved before the jokes are written, so the mode cannot change it. Asking for the other mode later only repeats step 4.
