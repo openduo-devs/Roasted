@@ -23,7 +23,17 @@ export interface RubricItem {
   otherLengthPoints?: number;
   excludeRules?: string[];
   deductions?: Record<Impact, number>;
+  /** The words for a measured item that loses points. Claude writes them for judged items. */
+  problem?: string;
+  fix?: string;
+  effort?: Effort;
+  /** Better advice for some axe rules. Other rules use `fix`. */
+  ruleFixes?: Record<string, { fix: string; effort: Effort }>;
+  /** Advice for each speed number that is worse than `good`. */
+  metrics?: { fact: SpeedMetric; good: number; fix: string }[];
 }
+
+export type SpeedMetric = "largestContentfulPaintMs" | "totalBlockingTimeMs" | "cumulativeLayoutShift";
 
 export interface RubricArea {
   id: string;
@@ -155,8 +165,10 @@ export interface Judgment {
 // ---------- score.json (written by score.ts) ----------
 
 export interface Finding {
-  /** The rubric id that lost points. */
+  /** The rubric id that lost points. Accessibility adds the axe rule: "A1:image-alt". */
   id: string;
+  /** The rubric area, such as "mobile". */
+  area: string;
   pointsLost: number;
   problem: string;
   evidence: string;
@@ -172,6 +184,11 @@ export interface AreaScore {
   pointsChecked: number;
 }
 
+export interface NotScored extends CheckNotDone {
+  /** What was not checked, in words. */
+  name: string;
+}
+
 export interface Score {
   finalUrl: string;
   /** `null` when too few points were checked to give a fair score. */
@@ -179,8 +196,10 @@ export interface Score {
   labels: Labels | null;
   pointsEarned: number;
   pointsChecked: number;
+  /** Things the reader must know, such as a cookie banner that covers the page. */
+  warnings: string[];
   areas: AreaScore[];
   /** Every finding, most important first. The report shows only the first few. */
   findings: Finding[];
-  notChecked: CheckNotDone[];
+  notChecked: NotScored[];
 }
