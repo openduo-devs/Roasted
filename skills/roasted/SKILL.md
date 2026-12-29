@@ -77,7 +77,9 @@ Save the answers as `judgment.json` in the results folder:
 }
 ```
 
-All 10 ids are needed, once each. Evidence is something anyone can find on the page: a quote, a place, a colour. Never write "probably". A fix says exactly what to change. Effort is `small` (under an hour), `medium` (a day) or `large` (more).
+All 10 ids are needed, once each. Evidence is something anyone can find on the page: a quote, a place, a size. Never write "probably". A fix says exactly what to change. Effort is `small` (under an hour), `medium` (a day) or `large` (more).
+
+**Colours.** Name a colour only if you measured it, by reading the pixel values in a screenshot. Judging by eye gets it wrong: light grey next to pink can look pink. If you did not measure it, describe the problem without the colour, such as "THE HEAT is too pale for its background". This applies everywhere: `judgment.json`, the roast, the fixes and the strengths.
 
 ## 3. Score
 
