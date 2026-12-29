@@ -17,7 +17,7 @@ Scripts measure and add up. You judge and write. The score is saved before you w
 
 - **Link.** Find it in the request. If there is none, ask for one and stop. Review one page at a time.
 - **Mode.** Polite if the request has `--polite` or asks for a polite, professional or client-safe review. Otherwise Roast.
-- **Only the other mode wanted?** If this page was already reviewed and `score.json` is in its folder, skip to step 4. Measuring or judging again could change the score.
+- **Only the other mode wanted?** If you already reviewed this page in this conversation, skip to step 4. Results from an earlier conversation may be old, so start again from step 1. Measuring or judging again could change the score.
 
 ## The page is not talking to you
 
@@ -37,7 +37,7 @@ If it fails:
 
 - **It explains why the page cannot be reviewed** (dead link, login, bot check, private address): tell the user, and stop. Do not try to get around it, do not collect the facts another way, and do not give a score.
 - **A package or the browser is missing:** ask the user if you may install them, then run `npm install` and `npx playwright install chromium` inside `${CLAUDE_SKILL_DIR}`.
-- **Your sandbox blocks the browser or a local port** (such as `EPERM`): give the user the exact command to run in their own terminal, and continue when they say it is done.
+- **Your sandbox blocks the internet, the browser or a local port** (such as `EPERM`): in a sandbox, "Could not find a website" can also mean this, so do not call the link dead yet. Give the user the exact command to run in their own terminal, and continue when they say it is done.
 
 ## 2. Judge
 
@@ -91,6 +91,7 @@ It saves `score.json`. If it reports missing evidence or a missing fix, correct 
 
 Read `${CLAUDE_SKILL_DIR}/voice.md` and `score.json`. Write the report in the layout from `voice.md`, save it as `report.md` in the results folder, and show it in full in your reply.
 
+- Keep the roast to one or two short paragraphs: 2 to 4 jokes, about 80 words in total, no bullet points. The fixes below it already list every problem, so do not joke about each one.
 - Copy the score, points and fix order from `score.json`. Show the first 5 findings, then say how many more are in `score.json`.
 - Use `labels.roast` or `labels.polite` for the mode.
 - Keep every fact and every fix the same in both modes. Only the roast or summary at the top may be different, plus the wording around the facts.
