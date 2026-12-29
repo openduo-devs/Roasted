@@ -193,6 +193,8 @@ export interface Score {
   finalUrl: string;
   /** `null` when too few points were checked to give a fair score. */
   score: number | null;
+  /** 0 to 10, higher is worse. Only Roast mode shows it. `null` when there is no score. */
+  burnLevel: number | null;
   labels: Labels | null;
   pointsEarned: number;
   pointsChecked: number;

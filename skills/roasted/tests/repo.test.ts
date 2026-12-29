@@ -26,9 +26,9 @@ test("every measured item has a problem, a fix and an effort", () => {
   }
 });
 
-test("SKILL.md has a name and description, stays short, and every file it mentions exists", () => {
+test("SKILL.md makes the command /roast, has a description, stays short, and every file it mentions exists", () => {
   const skill = readFileSync(new URL("../SKILL.md", import.meta.url), "utf8");
-  assert.match(skill, /^---\nname: roasted\ndescription: \S.{50,1500}\n/);
+  assert.match(skill, /^---\nname: roast\ndescription: \S.{50,1500}\n/);
   assert.ok(skill.split("\n").length < 200);
   const mentioned = [...skill.matchAll(/\$\{CLAUDE_SKILL_DIR\}\/([\w./-]*\w)/g)].map((match) => match[1]!);
   assert.ok(mentioned.includes("scripts/collect.ts") && mentioned.includes("voice.md"));
