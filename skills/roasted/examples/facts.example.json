@@ -1,0 +1,52 @@
+{
+  "note": "Made-up numbers that show the shape of facts.json. Not a real review.",
+  "requestedUrl": "https://example.com",
+  "finalUrl": "https://example.com/",
+  "httpStatus": 200,
+  "collectedAt": "2026-01-01T10:00:00.000Z",
+  "warnings": ["A cookie banner covers part of the first screen."],
+  "mobile": {
+    "status": "ok",
+    "viewportTag": "width=device-width, initial-scale=1",
+    "viewportWidth": 375,
+    "contentWidth": 412,
+    "tapTargetFailures": [
+      { "selector": "footer a.twitter", "text": "Twitter" },
+      { "selector": "footer a.mail", "text": "Email" }
+    ],
+    "smallTextPercent": 4.2
+  },
+  "speed": {
+    "status": "ok",
+    "runs": [61, 58, 64],
+    "medianScore": 61,
+    "largestContentfulPaintMs": 4100,
+    "cumulativeLayoutShift": 0.02,
+    "totalBlockingTimeMs": 310
+  },
+  "accessibility": {
+    "status": "ok",
+    "failedRules": [
+      {
+        "id": "image-alt",
+        "impact": "critical",
+        "help": "Images must have alternative text",
+        "count": 3,
+        "examples": ["img.hero", "img.team-1"]
+      }
+    ],
+    "notChecked": [
+      { "id": "color-contrast", "reason": "Text sits over an image", "count": 2 }
+    ]
+  },
+  "seo": {
+    "status": "ok",
+    "indexable": true,
+    "blockedBy": null,
+    "title": "Example Bakery in Pune",
+    "metaDescription": null,
+    "h1": ["Fresh bread every morning"],
+    "canonical": "https://example.com/",
+    "shareImage": null
+  }
+}
