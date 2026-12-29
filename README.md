@@ -11,6 +11,8 @@
   <a href="LICENSE"><img src="assets/badge-license.svg" height="28" alt="MIT license"></a>
 </p>
 
+**Work in progress.** The review does not run yet.
+
 ## Quick start
 
 **1. Install it.** Pick your agent.
