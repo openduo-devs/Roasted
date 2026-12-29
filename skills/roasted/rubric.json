@@ -143,6 +143,7 @@
           "effort": "medium",
           "ruleFixes": {
             "aria-hidden-focus": { "effort": "medium", "fix": "Do not hide something from screen readers while a keyboard can still reach it. Remove aria-hidden, or take it out of the tab order." },
+            "aria-prohibited-attr": { "effort": "small", "fix": "Remove aria-label from plain elements such as span and div, where it is not allowed. If the label is needed, put it on an element with a fitting role." },
             "button-name": { "effort": "small", "fix": "Give each button a name. Add text inside it, or an aria-label if it only has an icon." },
             "color-contrast": { "effort": "small", "fix": "Make the text darker or the background lighter (or the opposite) until the contrast is at least 4.5 to 1, or 3 to 1 for large text." },
             "document-title": { "effort": "small", "fix": "Add a title to the page that says what it is." },
