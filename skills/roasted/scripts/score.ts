@@ -72,10 +72,13 @@ export function scoreReview(facts: Facts, judgment: Judgment, rubric: Rubric): S
   const pointsChecked = areas.reduce((sum, area) => sum + area.pointsChecked, 0);
   const enough = pointsChecked >= rubric.minimumCheckedPoints;
   const score = enough ? Math.round((100 * pointsEarned) / pointsChecked) : null;
+  // Math.round sends halves up, as docs/rubric.md asks: a score of 65 is 3.5 and becomes 4.
+  const burnLevel = score === null ? null : Math.round((100 - score) / 10);
   const label = score === null ? undefined : rubric.labels.find((entry) => score >= entry.min);
   return {
     finalUrl: facts.finalUrl,
     score,
+    burnLevel,
     labels: label ? { roast: label.roast, polite: label.polite } : null,
     pointsEarned,
     pointsChecked,

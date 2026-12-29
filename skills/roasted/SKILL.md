@@ -1,6 +1,6 @@
 ---
-name: roasted
-description: Reviews one public web page and gives a score out of 100, a short roast, and fixes ordered by impact. It checks design, writing, mobile layout, speed, accessibility and basic SEO. Use it when someone wants a website, landing page, portfolio or shop roasted, reviewed, scored, critiqued or audited, or asks "what is wrong with my site" or "what do you think of my website" and there is a link. Has a funny Roast mode and a Polite mode that is safe to send to clients.
+name: roast
+description: Reviews one public web page and gives a score out of 100, a burn level, a short roast, and fixes ordered by impact. It checks design, writing, mobile layout, speed, accessibility and basic SEO. Use it when someone wants a website, landing page, portfolio or shop roasted, reviewed, scored, critiqued or audited, or asks "what is wrong with my site" or "what do you think of my website" and there is a link. Has a funny Roast mode and a Polite mode that is safe to send to clients.
 argument-hint: "[link] [--polite]"
 license: MIT
 compatibility: Needs Node 22.18 or newer, internet access, and permission to start a local browser.
@@ -87,7 +87,7 @@ All 10 ids are needed, once each. Evidence is something anyone can find on the p
 node "${CLAUDE_SKILL_DIR}/scripts/score.ts" 'roasted/example.com'
 ```
 
-It saves `score.json`. If it reports missing evidence or a missing fix, correct `judgment.json` and run it again. Do not change an answer because you expected another score, and never work out or edit a score yourself.
+It saves `score.json`. If it reports missing evidence or a missing fix, correct `judgment.json` and run it again. Do not change an answer because you expected another score, and never work out or edit the score or the burn level yourself.
 
 ## 4. Write
 
@@ -95,11 +95,12 @@ Read `${CLAUDE_SKILL_DIR}/voice.md` and `score.json`. Write the report in the la
 
 - Keep the roast to one or two short paragraphs: 2 to 4 jokes, about 80 words in total, no bullet points. The fixes below it already list every problem, so do not joke about each one.
 - Copy the score, points and fix order from `score.json`. Show the first 5 findings, then say how many more are in `score.json`.
-- Use `labels.roast` or `labels.polite` for the mode.
-- Keep every fact and every fix the same in both modes. Only the roast or summary at the top may be different, plus the wording around the facts.
+- **Roast mode:** use `labels.roast`, and put the burn level under the title: `Burn level: 2/10`. Copy the number from `burnLevel`. Higher is worse.
+- **Polite mode:** use `labels.polite`. Do not put the burn level in the report.
+- Keep every fact and every fix the same in both modes. Only the label, the burn level, the roast or summary at the top, and the wording around the facts may be different.
 - In the scores table, show points as earned out of checked, such as `12 / 20`.
-- If `score` is `null`, write "No score" and why. Show the fixes only.
-- If `pointsChecked` is under 100, say it right under the title: "Scored on 85 of 100 points. Speed was not checked."
+- If `score` is `null`, write "No score" and why, with no burn level and no label. Show the fixes only.
+- If `pointsChecked` is under 100, say it above the roast or summary: "Scored on 85 of 100 points. Speed was not checked."
 - Under "Not checked", list everything in `notChecked` and `warnings` in plain words. Always add: other pages of the site, use with a keyboard or screen reader, and real visitor speed.
 - Take strengths from `yes` answers and full scores, so they are as real as the problems.
 

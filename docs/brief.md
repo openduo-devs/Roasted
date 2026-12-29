@@ -11,7 +11,7 @@ The founder skill puts a business idea in front of a board and tells you if the 
 
 Plain sentences must work too, such as "Roast example.com" or "Review example.com politely". If there is no link, ask for one.
 
-The command is `/roast`, but the project and its folder are called `roasted`. In pull request 4, check the current skills docs for what sets the command name, and rename the folder if it has to match.
+The command is `/roast`, but the project and its folder are called `roasted`. The line `name: roast` in `SKILL.md` sets the command, so the folder does not have to match. In Claude Code the folder name works as a command too.
 
 ## What we borrow from the founder skill
 

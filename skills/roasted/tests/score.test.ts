@@ -67,7 +67,8 @@ test("a perfect page scores 100 with nothing to fix", () => {
   assert.equal(score.pointsChecked, 100);
   assert.deepEqual(score.findings, []);
   assert.deepEqual(score.notChecked, []);
-  assert.equal(score.labels?.roast, "Barely roastable");
+  assert.equal(score.burnLevel, 0);
+  assert.equal(score.labels?.roast, "mild");
 });
 
 test("an awful page scores 0", () => {
@@ -93,6 +94,7 @@ test("an awful page scores 0", () => {
   };
   const score = scoreReview(facts, judged("no"), rubric);
   assert.equal(score.score, 0);
+  assert.equal(score.burnLevel, 10);
   assert.equal(score.labels?.polite, "Needs major work");
   // The points on the findings always explain the whole score.
   assert.equal(Math.round(score.findings.reduce((sum, finding) => sum + finding.pointsLost, 0)), 100);
@@ -129,28 +131,28 @@ test("each band edge gives the right points", () => {
   }
 });
 
-test("the label changes exactly at 90, 75 and 50", () => {
-  const scoreWithout = (ids: string[], { h1 = true, speed = 100 } = {}) => {
+test("the burn level and label change exactly where the rubric says", () => {
+  const no = judged("no").answers;
+  const yes = judged("yes").answers;
+  const only = (...ids: string[]): Judgment => ({
+    answers: yes.map((answer, n) => (ids.includes(answer.id) ? answer : no[n]!)),
+  });
+  const badMobile = (speed: number) => {
     const facts = perfectFacts();
+    facts.mobile = { ...facts.mobile, viewportTag: null, contentWidth: 900, tapTargetFailures: taps(9), smallTextPercent: 50 };
     facts.speed.medianScore = speed;
-    if (!h1) facts.seo.h1 = [];
-    const no = judged("no").answers;
-    const yes = judged("yes").answers;
-    return scoreReview(facts, { answers: yes.map((answer, n) => (ids.includes(answer.id) ? no[n]! : answer)) }, rubric);
+    return facts;
   };
-  const lose10 = ["W1", "W2"];
-  const lose25 = ["W1", "W2", "W4", "D1", "D2", "D3"];
-  const lose35 = JUDGED.filter((id) => id !== "W1");
-  for (const [score, number, label] of [
-    [scoreWithout(lose10), 90, "Barely roastable"],
-    [scoreWithout(lose10, { h1: false }), 89, "Lightly toasted"],
-    [scoreWithout(lose25), 75, "Lightly toasted"],
-    [scoreWithout(lose25, { h1: false }), 74, "Well done, not in a good way"],
-    [scoreWithout(lose35, { speed: 0 }), 50, "Well done, not in a good way"],
-    [scoreWithout(lose35, { speed: 0, h1: false }), 49, "Burnt"],
+  for (const [facts, judgment, number, burnLevel, roast, polite] of [
+    [perfectFacts(), only("W4", "W5"), 66, 3, "mild", "Good"],
+    [perfectFacts(), only("W1"), 65, 4, "medium", "Needs work"],
+    [badMobile(7), only(), 26, 7, "medium", "Needs work"],
+    [badMobile(0), only(), 25, 8, "burnt", "Needs major work"],
   ] as const) {
+    const score = scoreReview(facts, judgment, rubric);
     assert.equal(score.score, number);
-    assert.equal(score.labels?.roast, label);
+    assert.equal(score.burnLevel, burnLevel, `burn level for ${number}`);
+    assert.deepEqual(score.labels, { roast, polite });
   }
 });
 
@@ -196,12 +198,13 @@ test("one check that did not run is left out, and the rest of its area still cou
   assert.deepEqual(score.notChecked.map(({ id }) => id), ["M3", "S1"]);
 });
 
-test("fewer than 60 points checked: no score, but the findings stay", () => {
+test("fewer than 60 points checked: no score and no burn level, but the findings stay", () => {
   const off = { status: "not_checked", reason: "It failed." } as const;
   const facts: Facts = { ...perfectFacts(), mobile: off, speed: off, accessibility: off };
   const score = scoreReview(facts, judged("no"), rubric);
   assert.equal(score.pointsChecked, 50);
   assert.equal(score.score, null);
+  assert.equal(score.burnLevel, null);
   assert.equal(score.labels, null);
   assert.equal(score.findings.length, 10);
 });
@@ -269,5 +272,7 @@ test("the command saves score.json, and explains errors without a stack trace", 
   });
   writeFileSync(join(folder, "judgment.json"), JSON.stringify(judged("partly")));
   assert.match(run(), /55\/100, from 100 of 100 points checked/);
-  assert.equal(JSON.parse(readFileSync(join(folder, "score.json"), "utf8")).score, 55);
+  const saved = JSON.parse(readFileSync(join(folder, "score.json"), "utf8"));
+  assert.equal(saved.score, 55);
+  assert.equal(saved.burnLevel, 5);
 });
