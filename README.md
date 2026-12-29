@@ -86,7 +86,7 @@ Same finding. Same fix. Different bedside manner.
 ## How the score works
 
 Six areas add up to a score out of 100. Higher is better.
-The burn level flips it: `(100 - score) / 10`, rounded to the nearest whole number.
+The burn level flips it: `(100 - score) / 10`, rounded to the nearest whole number. Halves round up.
 So a score of 38 is a burn level of 6.
 The full rules are in the [rubric](docs/rubric.md).
 
