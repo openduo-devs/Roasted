@@ -18,11 +18,26 @@
       "decidedBy": "claude",
       "critic": "The Designer",
       "items": [
-        { "id": "D1", "points": 4, "question": "Is there one clear thing to look at first on the first screen?" },
-        { "id": "D2", "points": 4, "question": "Are spacing and alignment consistent?" },
-        { "id": "D3", "points": 4, "question": "Is text easy to read over its background and at its size?" },
-        { "id": "D4", "points": 4, "question": "Do colours, fonts and buttons follow one style?" },
-        { "id": "D5", "points": 4, "question": "Does it look made for this business, with no stock filler or broken parts?" }
+        {
+          "id": "D1", "points": 4, "question": "Is there one clear thing to look at first on the first screen?",
+          "yesWhen": "One thing on the first screen is clearly the largest or strongest, such as a headline, a logo with the name, or a product picture. A plain layout is fine."
+        },
+        {
+          "id": "D2", "points": 4, "question": "Are spacing and alignment consistent?",
+          "yesWhen": "Things that belong together line up and have similar gaps, on desktop and on a phone. One small slip in the whole page is still a yes."
+        },
+        {
+          "id": "D3", "points": 4, "question": "Is text easy to read over its background and at its size?",
+          "yesWhen": "A visitor can read the main text, labels and buttons without zooming in. Small or pale footer text and other small print is still a yes."
+        },
+        {
+          "id": "D4", "points": 4, "question": "Do colours, fonts and buttons follow one style?",
+          "yesWhen": "The same kind of thing looks the same everywhere: headings match headings, links match links, buttons match buttons. A different font for the logo, the page title or code is fine."
+        },
+        {
+          "id": "D5", "points": 4, "question": "Does it look made for this business, with no stock filler or broken parts?",
+          "yesWhen": "The pictures and words belong to this subject, and nothing is broken, cut off or left empty."
+        }
       ]
     },
     {
@@ -32,11 +47,26 @@
       "decidedBy": "claude",
       "critic": "The Visitor",
       "items": [
-        { "id": "W1", "points": 5, "question": "Does the first screen say what this is and who it is for?" },
-        { "id": "W2", "points": 5, "question": "Is there one clear next step?" },
-        { "id": "W3", "points": 4, "question": "Are claims specific and backed up?" },
-        { "id": "W4", "points": 3, "question": "Is it easy to skim?" },
-        { "id": "W5", "points": 3, "question": "Is it free of typos, placeholder text and old dates?" }
+        {
+          "id": "W1", "points": 5, "question": "Does the first screen say what this is and who it is for?",
+          "yesWhen": "A first-time visitor can tell from the first screen what this is. If who it is for is obvious from that, it does not need its own line."
+        },
+        {
+          "id": "W2", "points": 5, "question": "Is there one clear next step?",
+          "yesWhen": "One action that fits the main purpose of the page is easy to find on the first screen and stands out from the rest. Other links lower down are fine. Partly: the action is there but hidden among equals. No: there is none."
+        },
+        {
+          "id": "W3", "points": 4, "question": "Are claims specific and backed up?",
+          "yesWhen": "The main claims give a number, a name or an example. Exact numbers count as specific, so do not question how they were counted. Partly: a main claim is only praise, such as the best or the default, with nothing behind it. Plain facts are not claims."
+        },
+        {
+          "id": "W4", "points": 3, "question": "Is it easy to skim?",
+          "yesWhen": "Short sections with headings that say what is in them. One long paragraph on the page is still a yes."
+        },
+        {
+          "id": "W5", "points": 3, "question": "Is it free of typos, placeholder text and old dates?",
+          "yesWhen": "No typos, no placeholder text, and no date that makes the page look abandoned. A single clear mistake is a partly."
+        }
       ]
     },
     {

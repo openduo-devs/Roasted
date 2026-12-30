@@ -45,3 +45,9 @@ test("no em dashes in any text file", () => {
   const bad = files.filter((file) => readFileSync(`${repo}/${file}`, "utf8").includes("\u2014"));
   assert.deepEqual(bad, []);
 });
+
+test("rubric.json says what earns a yes for every judged question", () => {
+  const judged = rubric.areas.flatMap((area) => area.items).filter((item) => item.question);
+  assert.equal(judged.length, 10);
+  for (const item of judged) assert.ok(item.yesWhen, item.id);
+});

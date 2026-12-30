@@ -18,6 +18,8 @@ export interface RubricItem {
   points: number;
   /** Judged items have a question. Measured items have a check. */
   question?: string;
+  /** What earns a yes, so that two reviews of the same page agree. */
+  yesWhen?: string;
   check?: string;
   bands?: Band[];
   otherLengthPoints?: number;

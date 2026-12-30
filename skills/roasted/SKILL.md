@@ -53,7 +53,9 @@ Pictures can mislead. Pages that animate while you scroll can show empty gaps, h
 
 Answer the 10 questions in the `design` and `writing` areas of `${CLAUDE_SKILL_DIR}/rubric.json`:
 
-- `yes`: you cannot point to a problem. Do not search for one to seem thorough.
+Each question has a `yesWhen` rule. Decide by that rule, not by your own taste. The mode does not matter here: judge a Polite review exactly as strictly as a Roast.
+
+- `yes`: the rule is met. Do not search for one to seem thorough.
 - `partly`: there is a real problem, but only in part of the page, or it is small.
 - `no`: the problem is clear and affects most visitors.
 

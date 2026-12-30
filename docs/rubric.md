@@ -15,7 +15,7 @@ These weights are our choice, not an industry standard. Say so in the README.
 
 ## Judged areas
 
-Claude answers each question `yes` (full points), `partly` (half) or `no` (zero). It must point to something visible as evidence. If it cannot point to a problem, the answer is `yes`.
+Claude answers each question `yes` (full points), `partly` (half) or `no` (zero). It must point to something visible as evidence. If it cannot point to a problem, the answer is `yes`. Each question also has a `yesWhen` rule in `rubric.json`, so that two reviews of the same page agree.
 
 ### Design (20)
 
