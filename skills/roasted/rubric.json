@@ -150,6 +150,7 @@
             "html-has-lang": { "effort": "small", "fix": "Add the language to the html tag, such as lang=\"en\"." },
             "image-alt": { "effort": "small", "fix": "Add alt text that says what each image shows. Use an empty alt for images that are only decoration." },
             "label": { "effort": "small", "fix": "Give each form field a visible label that is connected to it." },
+            "label-content-name-mismatch": { "effort": "small", "fix": "Make the name that screen readers hear include the words people see. Often you can just remove the aria-label." },
             "link-in-text-block": { "effort": "small", "fix": "Make links inside text stand out by more than colour. Underline them." },
             "link-name": { "effort": "small", "fix": "Give each link a name. Add text inside it, or an aria-label if it only has an icon." },
             "meta-viewport": { "effort": "small", "fix": "Let people zoom in. Remove user-scalable=no and maximum-scale from the viewport tag." }

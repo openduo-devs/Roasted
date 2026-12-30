@@ -242,7 +242,8 @@ export function measureMobile() {
   // If that hides the extra content, visitors cannot scroll sideways.
   const rootOverflow = getComputedStyle(root).overflowX;
   const overflow = rootOverflow === "visible" ? getComputedStyle(document.body).overflowX : rootOverflow;
-  const canScroll = overflow !== "hidden" && overflow !== "clip";
+  // One pixel too many is only rounding. Visitors cannot scroll that far.
+  const canScroll = overflow !== "hidden" && overflow !== "clip" && root.scrollWidth > root.clientWidth + 1;
 
   let all = 0;
   let small = 0;
@@ -391,6 +392,15 @@ export function measureSeo() {
   };
 }
 
+/**
+ * Asks for the file without opening it in a tab, because some sites send it as
+ * a download. The request still goes through the safe proxy.
+ */
+export async function readRobots(page: Page, origin: string): Promise<{ status: number; text: string }> {
+  const answer = await page.context().request.get(`${origin}/robots.txt`, { timeout: 15_000 });
+  return { status: answer.status(), text: await answer.text() };
+}
+
 async function seoFacts(page: Page, response: Response): Promise<SeoFacts> {
   const { robots, ...seen } = await page.evaluate(measureSeo);
   const facts = (indexable: boolean | null, blockedBy: string | null, notChecked?: CheckNotDone[]): SeoFacts =>
@@ -399,12 +409,10 @@ async function seoFacts(page: Page, response: Response): Promise<SeoFacts> {
   if (robots.some(saysNoindex)) return facts(false, "a noindex tag on the page");
   if (saysNoindex((await response.allHeaders())["x-robots-tag"])) return facts(false, "an X-Robots-Tag header");
   const url = new URL(page.url());
-  const tab = await page.context().newPage();
   try {
-    const answer = await tab.goto(`${url.origin}/robots.txt`, { timeout: 15_000 });
-    const status = answer?.status() ?? 0;
+    const { status, text } = await readRobots(page, url.origin);
     if (status >= 200 && status < 300) {
-      const allowed = robotsAllow(await answer!.text(), url.pathname + url.search);
+      const allowed = robotsAllow(text, url.pathname + url.search);
       return facts(allowed, allowed ? null : "robots.txt");
     }
     // No robots.txt means everything is allowed.
@@ -412,8 +420,6 @@ async function seoFacts(page: Page, response: Response): Promise<SeoFacts> {
     return facts(null, null, [{ id: "S1", reason: `robots.txt answered with ${status}.` }]);
   } catch (error) {
     return facts(null, null, [{ id: "S1", reason: `robots.txt could not be read: ${firstLine(error)}` }]);
-  } finally {
-    await tab.close();
   }
 }
 

@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { after, before, describe, test } from "node:test";
 import { chromium, type Browser, type Page } from "playwright";
 import {
@@ -7,6 +9,7 @@ import {
   measureSeo,
   middle,
   percent,
+  readRobots,
   robotsAllow,
   scrollPictures,
   saysNoindex,
@@ -123,6 +126,23 @@ describe("in the browser", () => {
       assert.equal((await mobile(`${HEAD}<style>${style}</style>${wide}`)).contentWidth, 375, style);
     }
     assert.equal((await mobile(`${HEAD}<div style="overflow-x:auto">${wide}</div>`)).contentWidth, 375);
+    const onePixel = '<div style="width:376px">Rounding</div>';
+    assert.equal((await mobile(HEAD + onePixel)).contentWidth, 375, "one pixel is rounding, not scrolling");
+  });
+
+  test("robots.txt: is read even when the site sends it as a download", async () => {
+    const server = createServer((_, response) => {
+      response.writeHead(200, { "content-type": "application/octet-stream", "content-disposition": "attachment" });
+      response.end("User-agent: *\nDisallow: /private");
+    });
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    try {
+      const { port } = server.address() as AddressInfo;
+      const answer = await readRobots(page, `http://127.0.0.1:${port}`);
+      assert.deepEqual(answer, { status: 200, text: "User-agent: *\nDisallow: /private" });
+    } finally {
+      server.close();
+    }
   });
 
   test("mobile: counts only small text that people can see", async () => {
