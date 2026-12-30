@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/readme-banner-4x1.gif" width="100%" alt="The word roasted on orange, with the letter o on fire">
+  <a href="https://roasted-website.vercel.app"><img src="assets/readme-banner-4x1.gif" width="100%" alt="Roasted website. The word roasted on orange, with the letter o on fire"></a>
 </p>
 
 <p align="center"><b>Your website, well done.</b></p>
