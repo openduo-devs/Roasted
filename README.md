@@ -13,7 +13,7 @@
 
 <p align="center"><a href="https://roasted-website.vercel.app">Website</a></p>
 
-**Early version.** The full review runs in Claude Code. We are still testing it on 10 websites, so expect a few rough edges.
+**Early version.** The full review runs in Claude Code. We tested it on 10 websites ([results](docs/testing.md)), but expect a few rough edges.
 
 ## Quick start
 
