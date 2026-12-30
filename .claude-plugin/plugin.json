@@ -1,0 +1,10 @@
+{
+  "name": "roasted",
+  "version": "0.1.0",
+  "description": "Reviews one public web page. Gives a score out of 100, a short roast, and fixes ordered by impact.",
+  "author": { "name": "openduo-devs", "url": "https://github.com/openduo-devs" },
+  "homepage": "https://roasted-website.vercel.app",
+  "repository": "https://github.com/openduo-devs/roasted",
+  "license": "MIT",
+  "keywords": ["website", "review", "design", "accessibility", "performance", "seo"]
+}

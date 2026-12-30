@@ -1,0 +1,12 @@
+{
+  "name": "openduo-devs",
+  "description": "Open-source skills by openduo-devs.",
+  "owner": { "name": "openduo-devs" },
+  "plugins": [
+    {
+      "name": "roasted",
+      "source": "./",
+      "description": "Reviews one public web page. Gives a score out of 100, a short roast, and fixes ordered by impact."
+    }
+  ]
+}
