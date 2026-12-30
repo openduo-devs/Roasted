@@ -11,7 +11,7 @@ The founder skill puts a business idea in front of a board and tells you if the 
 
 Plain sentences must work too, such as "Roast example.com" or "Review example.com politely". If there is no link, ask for one.
 
-The command is `/roast`, but the project and its folder are called `roasted`. In pull request 4, check the current skills docs for what sets the command name, and rename the folder if it has to match.
+The command is `/roast`, but the project and its folder are called `roasted`. The line `name: roast` in `SKILL.md` sets the command, so the folder does not have to match. In Claude Code the folder name works as a command too.
 
 ## What we borrow from the founder skill
 
@@ -49,6 +49,7 @@ The Mechanic never gives an opinion. It only explains what the scripts measured.
    - `facts.json`: everything measured
    - `desktop.png` (1440 x 900) and `mobile.png` (375 x 812): the first screen
    - `desktop-full.png` and `mobile-full.png`: the full page
+   - `desktop-scroll-1.png` and so on: what a visitor sees while scrolling, up to 6 for each size
    - `text.md`: the visible text
 2. **Judge.** Claude looks at the screenshots and text, answers the 10 judged questions in the rubric, and saves `judgment.json`. Each answer is `yes`, `partly` or `no`, with evidence. Each `partly` or `no` also needs a fix.
 3. **Score.** `score.ts` checks both files, computes the score, the burn level and the fix order, and saves `score.json`. It stops with a clear error if evidence or a fix is missing.
@@ -73,19 +74,22 @@ docs/                         these files
 skills/roasted/
   SKILL.md                    the steps Claude follows
   rubric.json                 the points (already written)
-  voice.md                    moved here from docs/ in pull request 4
+  voice.md                    how both modes sound
   examples/facts.example.json (already written)
   package.json
   tsconfig.json
   scripts/
     types.ts                  the shapes of facts, judgment and score
     url.ts                    checks the link is safe to open
+    proxy.ts                  lets the browser reach only public addresses
     collect.ts
     score.ts
   tests/
     url.test.ts
     score.test.ts
     repo.test.ts
+    proxy.test.ts
+    collect.test.ts
 ```
 
 ## Tools

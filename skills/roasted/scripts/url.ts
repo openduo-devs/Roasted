@@ -3,7 +3,7 @@
 import { lookup as dnsLookup } from "node:dns/promises";
 import { request as httpRequest } from "node:http";
 import { request as httpsRequest } from "node:https";
-import { BlockList, isIP, isIPv4 } from "node:net";
+import { BlockList, isIP, isIPv4, type LookupFunction } from "node:net";
 
 const MAX_REDIRECTS = 10;
 const TIMEOUT_MS = 45_000;
@@ -115,8 +115,7 @@ export async function checkAddresses(url: URL, lookup: Lookup = systemLookup): P
 
 /**
  * Checks a link and every redirect after it. Returns the final link.
- * Redirects made by the page's own code are not seen here. The browser step
- * must check those.
+ * Redirects made by the page's own code are not seen here. proxy.ts checks those.
  */
 export async function findSafeUrl(
   input: string,
@@ -138,20 +137,26 @@ async function systemLookup(hostname: string): Promise<string[]> {
   return (await dnsLookup(hostname, { all: true })).map((result) => result.address);
 }
 
+/**
+ * Makes a connection use only the addresses we checked. A second DNS lookup
+ * could give a different, private answer.
+ */
+export function pinTo(addresses: string[]): LookupFunction {
+  const found = addresses.map((address) => ({ address, family: isIP(address) }));
+  return (_hostname, options, callback) => {
+    if (options.all) callback(null, found);
+    else callback(null, found[0]!.address, found[0]!.family);
+  };
+}
+
 /** Reads only the status and headers. It never downloads the page. */
 export function askServer(url: URL, addresses: string[]): Promise<string | null> {
   const send = url.protocol === "https:" ? httpsRequest : httpRequest;
-  const found = addresses.map((address) => ({ address, family: isIP(address) }));
   return new Promise((resolve, reject) => {
     const request = send(url, {
       signal: AbortSignal.timeout(TIMEOUT_MS),
       headers: { accept: "text/html", "user-agent": "Mozilla/5.0 (compatible; Roasted)" },
-      // Connect only to the addresses we checked. A second DNS lookup could
-      // give a different, private answer.
-      lookup: (_hostname, options, callback) => {
-        if (options.all) callback(null, found);
-        else callback(null, found[0]!.address, found[0]!.family);
-      },
+      lookup: pinTo(addresses),
     });
     request.on("response", (response) => {
       response.destroy();

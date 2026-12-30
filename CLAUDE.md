@@ -6,7 +6,7 @@ An open-source Claude skill that reviews a web page. Input: a link. Output: a sc
 
 1. `docs/brief.md`: what to build, how it works, the file layout, the pull requests
 2. `docs/rubric.md` and `skills/roasted/rubric.json`: how the score works
-3. `docs/voice.md`: how Roast mode and Polite mode sound
+3. `skills/roasted/voice.md`: how Roast mode and Polite mode sound
 4. `docs/testing.md`: how we decide version 1 is good
 
 If two files disagree, `rubric.json` wins on points and `brief.md` wins on everything else. Tell us about the conflict.
